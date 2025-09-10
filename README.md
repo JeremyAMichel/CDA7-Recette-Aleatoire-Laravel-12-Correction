@@ -51,7 +51,7 @@ php artisan key:generate
 Créer une base de données vide avec le même nom renseigné dans votre `.env` puis lancer :
 
 ```sh
-php artisan migrate
+php artisan migrate:fresh
 ```
 
 7. **Lancer le serveur de développement**
