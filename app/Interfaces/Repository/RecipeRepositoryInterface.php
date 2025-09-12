@@ -20,4 +20,12 @@ interface RecipeRepositoryInterface extends BaseRepositoryInterface
      * @return Recipe|null
      */
     public function findByName(string $name): ?Recipe;
+
+    /**
+     * Trouver une recette par ID avec ses ingrédients et avis
+     *
+     * @param int $id
+     * @return Recipe|null
+     */
+    public function findByIdWithIngredientsAndReviews(int $id): ?Recipe;
 }

@@ -21,4 +21,11 @@ class RecipeRepository extends BaseRepository implements RecipeRepositoryInterfa
     {
         return $this->model->where('name', $name)->first();
     }
+
+    public function findByIdWithIngredientsAndReviews(int $id): ?Recipe
+    {
+        return $this->model->with(['ingredients', 'reviews' => function ($query) {
+            $query->orderBy('created_at', 'desc');
+        }])->find($id);
+    }
 }
